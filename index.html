@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R&D Vanguard Buildworks LLC | Premium Remodeling & Painting</title>
+  <!-- Google Fonts para un look más premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --black: #111111;
+      --dark-card: #1b1b1b;
+      --gold: #c8a258;
+      --gold-light: #e0bf78;
+      --gold-dark: #9e7b36;
+      --bg-light: #f6f5f2;
+      --white: #ffffff;
+      --text-muted: #5a5a5a;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--white);
+      color: var(--black);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .logo {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Navbar */
+    header {
+      background-color: rgba(17, 17, 17, 0.96);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      padding: 1.1rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(200, 162, 88, 0.35);
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--gold);
+    }
+
+    .nav-cta {
+      border: 1px solid var(--gold);
+      padding: 0.5rem 1.2rem;
+      border-radius: 3px;
+      color: var(--gold) !important;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--gold);
+      color: var(--black) !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(120deg, rgba(17, 17, 17, 0.88) 0%, rgba(17, 17, 17, 0.65) 100%),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: var(--white);
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      padding: 5rem 6%;
+    }
+
+    .hero-content {
+      max-width: 720px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      color: var(--gold);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      border-left: 3px solid var(--gold);
+      padding-left: 0.8rem;
+    }
+
+    .hero h1 {
+      font-size: 3.6rem;
+      line-height: 1.15;
+      margin-bottom: 1.3rem;
+      font-weight: 700;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: #dcdcdc;
+      margin-bottom: 2.2rem;
+      font-weight: 300;
+      max-width: 580px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.95rem 2rem;
+      border-radius: 3px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: var(--black);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      color: var(--white);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--white);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      background-color: var(--black);
+      border-top: 1px solid rgba(200, 162, 88, 0.25);
+      border-bottom: 1px solid rgba(200, 162, 88, 0.25);
+      padding: 1.6rem 6%;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    .trust-item {
+      color: var(--white);
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .trust-item span {
+      color: var(--gold);
+      margin-right: 0.4rem;
+      font-size: 1.1rem;
+    }
+
+    /* Shared Section Header */
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--gold-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--black);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    /* Services Section with Images */
+    .services {
+      padding: 6rem 6%;
+      background-color: var(--bg-light);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background-color: var(--white);
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      border-bottom: 3px solid transparent;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .service-img-wrapper {
+      width: 100%;
+      height: 230px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .service-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .service-card:hover .service-img-wrapper img {
+      transform: scale(1.08);
+    }
+
+    .service-body {
+      padding: 1.8rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .service-body h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.7rem;
+      color: var(--black);
+    }
+
+    .service-body p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      flex-grow: 1;
+    }
+
+    .service-list {
+      list-style: none;
+      border-top: 1px solid #eceae4;
+      padding-top: 1rem;
+      font-size: 0.88rem;
+      color: #333;
+    }
+
+    .service-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    .service-list li::before {
+      content: "▪";
+      color: var(--gold);
+      margin-right: 0.5rem;
+    }
+
+    /* Why Choose Us (Dark Premium Section) */
+    .why-us {
+      background-color: var(--black);
+      color: var(--white);
+      padding: 6rem 6%;
+    }
+
+    .why-us .section-header h2 {
+      color: var(--white);
+    }
+
+    .why-us .section-header p {
+      color: #b5b5b5;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .why-card {
+      background-color: var(--dark-card);
+      padding: 2.2rem 1.8rem;
+      border-radius: 6px;
+      border: 1px solid rgba(200, 162, 88, 0.2);
+      transition: border-color 0.3s;
+    }
+
+    .why-card:hover {
+      border-color: var(--gold);
+    }
+
+    .why-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+      display: block;
+    }
+
+    .why-card h4 {
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+      color: var(--white);
+    }
+
+    .why-card p {
+      color: #a8a8a8;
+      font-size: 0.92rem;
+    }
+
+    /* Gallery / Showcase Section */
+    .gallery {
+      padding: 6rem 6%;
+      background-color: var(--white);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .gallery-item {
+      height: 260px;
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17, 17, 17, 0.85), transparent 60%);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .gallery-overlay span {
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.07);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 6rem 6%;
+      background-color: var(--bg-light);
+      border-top: 1px solid #e5e2d9;
+    }
+
+    .contact-grid {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .contact-card {
+      background-color: var(--white);
+      padding: 2.5rem 2rem;
+      border-radius: 6px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+      border-top: 3px solid var(--gold);
+    }
+
+    .contact-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .contact-card h4 {
+      color: var(--gold-dark);
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.6rem;
+    }
+
+    .contact-card a,
+    .contact-card p {
+      color: var(--black);
+      text-decoration: none;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .contact-card a:hover {
+      color: var(--gold-dark);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--black);
+      color: #a0a0a0;
+      text-align: center;
+      padding: 2.5rem 6%;
+      border-top: 2px solid var(--gold);
+      font-size: 0.9rem;
+    }
+
+    footer strong {
+      color: var(--white);
+    }
+
+    footer .tagline {
+      color: var(--gold);
+      font-style: italic;
+      margin-top: 0.4rem;
+      display: block;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      nav {
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header>
+    <div class="logo">R&amp;D <span>VANGUARD</span> BUILDWORKS</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#gallery">Projects</a>
+      <a href="#contact" class="nav-cta">Contact Us</a>
+    </nav>
+  </header>
+
+  <!-- Sección Principal (Hero) -->
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">For 'Staggeringly' Great Service!</div>
+      <h1>Elevating Homes Through <span>Quality</span> Craftsmanship</h1>
+      <p>Full-service residential remodeling, interior &amp; exterior painting, kitchen &amp; bathroom renovations, and exterior power washing in Alexandria, VA.</p>
+      <div class="hero-buttons">
+        <a href="#services" class="btn btn-gold">Explore Our Services</a>
+        <a href="tel:5715088862" class="btn btn-outline">Call (571) 508-8862</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Barra de Confianza -->
+  <div class="trust-strip">
+    <div class="trust-item"><span>✓</span> Licensed &amp; Insured</div>
+    <div class="trust-item"><span>✓</span> Free Estimates</div>
+    <div class="trust-item"><span>✓</span> Interior &amp; Exterior Experts</div>
+    <div class="trust-item"><span>✓</span> Alexandria, VA &amp; Surrounding Areas</div>
+  </div>
+
+  <!-- Sección de Servicios con Fotos Detalladas -->
+  <section id="services" class="services">
+    <div class="section-header">
+      <span class="section-subtitle">What We Do</span>
+      <h2>Our Specialized Services</h2>
+      <p>Dedicated solutions built to enhance the beauty, comfort, and long-term value of your property.</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Servicio 1 -->
+      <div class="service-card">
+        <div class="service-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" alt="Kitchen and Bathroom Remodeling">
+        </div>
+        <div class="service-body">
+          <h3>Kitchen &amp; Bathroom</h3>
+          <p>Modernizing the most essential spaces in your home with clean layouts, durable materials, and refined finishes.</p>
+          <ul class="service-list">
+            <li>Cabinetry &amp; Countertops</li>
+            <li>Tile &amp; Backsplash Installation</li>
+            <li>Showers, Vanities &amp; Fixtures</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Servicio 2 -->
+      <div class="service-card">
+        <div class="service-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80" alt="Home Remodeling">
+        </div>
+        <div class="service-body">
+          <h3>Home Remodeling</h3>
+          <p>Comprehensive interior upgrades designed to transform living spaces, improve functionality, and add lasting appeal.</p>
+          <ul class="service-list">
+            <li>Drywall Installation &amp; Repair</li>
+            <li>Flooring &amp; Trim Carpentry</li>
+            <li>Full Interior Renovations</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Servicio 3 -->
+      <div class="service-card">
+        <div class="service-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=900&q=80" alt="Interior and Exterior Painting">
+        </div>
+        <div class="service-body">
+          <h3>Interior &amp; Exterior Painting</h3>
+          <p>Precision painting services with thorough surface preparation to ensure smooth, vibrant, and weather-resistant results.</p>
+          <ul class="service-list">
+            <li>Walls, Ceilings &amp; Cabinets</li>
+            <li>Exterior Siding &amp; Trim</li>
+            <li>Decks, Fences &amp; Doors</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Servicio 4 -->
+      <div class="service-card">
+        <div class="service-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80" alt="Power Washing Services">
+        </div>
+        <div class="service-body">
+          <h3>Power Washing</h3>
+          <p>High-performance exterior cleaning that safely removes dirt, mildew, stains, and buildup from outdoor surfaces.</p>
+          <ul class="service-list">
+            <li>Driveways &amp; Walkways</li>
+            <li>Home Siding &amp; Brick</li>
+            <li>Patios, Porches &amp; Decks</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Por Qué Elegirnos -->
+  <section class="why-us">
+    <div class="section-header">
+      <span class="section-subtitle">Our Standard</span>
+      <h2>Built on Reliability &amp; Detail</h2>
+      <p>Every project is approached with precision, clean workspaces, and clear communication from start to finish.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-number">01</span>
+        <h4>Licensed &amp; Insured</h4>
+        <p>Full peace of mind with professional standards and liability protection on every residential project.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-number">02</span>
+        <h4>Quality Craftsmanship</h4>
+        <p>Careful surface preparation, durable materials, and clean finishing touches built to last.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-number">03</span>
+        <h4>Free Estimates</h4>
+        <p>Straightforward project evaluations and clear planning tailored to your home's needs.</p>
+      </div>
+      <div class="why-card">
+        <span class="why-number">04</span>
+        <h4>Respect for Your Home</h4>
+        <p>Timely schedules, organized job sites, and thorough cleanup upon project completion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galería de Proyectos / Inspiración -->
+  <section id="gallery" class="gallery">
+    <div class="section-header">
+      <span class="section-subtitle">Showcase</span>
+      <h2>Areas of Expertise</h2>
+      <p>A closer look at the spaces and finishes we specialize in transforming.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=800&q=80" alt="Modern Kitchen">
+        <div class="gallery-overlay"><span>Kitchen Renovations</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=800&q=80" alt="Bathroom Remodel">
+        <div class="gallery-overlay"><span>Bathroom Upgrades</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?auto=format&fit=crop&w=800&q=80" alt="Interior Painting">
+        <div class="gallery-overlay"><span>Interior Painting &amp; Finishes</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="Home Exterior">
+        <div class="gallery-overlay"><span>Exterior Care &amp; Painting</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección de Contacto -->
+  <section id="contact" class="contact">
+    <div class="section-header">
+      <span class="section-subtitle">Get In Touch</span>
+      <h2>Contact Information</h2>
+      <p>Reach out directly to discuss your upcoming home improvement project.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span class="contact-icon">📞</span>
+        <h4>Phone</h4>
+        <a href="tel:5715088862">+1 (571) 508-8862</a>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">✉️</span>
+        <h4>Email</h4>
+        <a href="mailto:info@rdvanguardbuildworks.com">info@rdvanguardbuildworks.com</a>
+      </div>
+      <div class="contact-card">
+        <span class="contact-icon">📍</span>
+        <h4>Address</h4>
+        <p>6014 Rixey Dr, Alexandria, VA 22303</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pie de Página -->
+  <footer>
+    <p>&copy; 2026 <strong>R&amp;D Vanguard Buildworks LLC</strong>. All rights reserved.</p>
+    <span class="tagline">For 'Staggeringly' Great Service!</span>
+  </footer>
+
+</body>
+</html>
